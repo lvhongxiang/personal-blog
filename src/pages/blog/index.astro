@@ -1,0 +1,28 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const posts = (await getCollection("blog", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout title="文章" description="个人博客文章列表">
+  <section class="page-heading">
+    <p class="eyebrow">Archive</p>
+    <h1>文章</h1>
+    <p>所有公开文章都会出现在这里。以后新增文章，只需要继续往内容文件夹里放 Markdown。</p>
+  </section>
+
+  <section class="post-list">
+    {posts.map((post) => (
+      <a class="post-card wide" href={`/blog/${post.slug}/`}>
+        <span>{post.data.pubDate.toLocaleDateString("zh-CN")}</span>
+        <h2>{post.data.title}</h2>
+        <p>{post.data.description}</p>
+        <div class="tag-row">
+          {post.data.tags.map((tag) => <em>{tag}</em>)}
+        </div>
+      </a>
+    ))}
+  </section>
+</BaseLayout>

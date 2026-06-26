@@ -1,0 +1,68 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const posts = (await getCollection("blog", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Personal notes and field records</p>
+      <h1>你好，我是 LV。这里记录工作、阅读和正在成形的想法。</h1>
+      <p class="hero-text">
+        这是一个偏个人主页的博客：放文章，也放项目、工具、方法和阶段性的思考。内容不追求热闹，追求长期能回来查、能继续长出来。
+      </p>
+      <div class="hero-actions">
+        <a class="button primary" href="/blog/">阅读文章</a>
+        <a class="button secondary" href="/about/">了解我</a>
+      </div>
+    </div>
+    <aside class="profile-panel" aria-label="个人简介">
+      <div class="profile-avatar">LV</div>
+      <p class="profile-role">工作方法 / 技术实践 / 阅读笔记</p>
+      <p>
+        关注如何把复杂问题整理成清楚的文档、工具和流程。这个站点会慢慢成为一个可检索的个人知识库。
+      </p>
+    </aside>
+  </section>
+
+  <section class="section-grid" aria-labelledby="latest-posts">
+    <div>
+      <p class="section-kicker">Latest</p>
+      <h2 id="latest-posts">近期文章</h2>
+    </div>
+    <div class="post-list compact">
+      {posts.map((post) => (
+        <a class="post-card" href={`/blog/${post.slug}/`}>
+          <span>{post.data.pubDate.toLocaleDateString("zh-CN")}</span>
+          <h3>{post.data.title}</h3>
+          <p>{post.data.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-grid muted" aria-labelledby="focus-areas">
+    <div>
+      <p class="section-kicker">Focus</p>
+      <h2 id="focus-areas">我会写些什么</h2>
+    </div>
+    <div class="focus-grid">
+      <article>
+        <h3>工作方法</h3>
+        <p>项目复盘、文档结构、流程优化，以及把经验沉淀成模板的方法。</p>
+      </article>
+      <article>
+        <h3>技术实践</h3>
+        <p>工具搭建、自动化脚本、前端小项目和 AI 辅助办公实践。</p>
+      </article>
+      <article>
+        <h3>阅读思考</h3>
+        <p>读书笔记、观点整理、问题清单，以及暂时没有答案的观察。</p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
